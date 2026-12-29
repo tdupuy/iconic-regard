@@ -99,6 +99,7 @@
 	/* Primary — violet */
 	--color-primary: oklch(72% 0.15 300); /* #c9a0e8 */
 	--color-primary-content: oklch(100% 0 0); /* #ffffff */
+	--color-dark-purple: #7e3f98;
 
 	/* Secondary — rose */
 	--color-secondary: oklch(75% 0.13 340); /* #e8a0c8 */
