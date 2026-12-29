@@ -15,6 +15,7 @@ It handles the initialization and API calls to the Cal.com script based on the p
 <script lang="ts">
 	import { initNamespace, callNamespaceMethod } from '$lib/services/cal.js';
 	import { onMount } from 'svelte';
+	import { Heart } from '@lucide/svelte';
 
 	let {
 		embedType = null as 'inline' | 'floatingButton' | null,
@@ -25,6 +26,8 @@ It handles the initialization and API calls to the Cal.com script based on the p
 		origin = 'https://cal.com',
 		class: className = ''
 	} = $props();
+
+	let booked = $state(false);
 
 	// Generate a unique ID for the inline container based on the namespace
 	// This assumes namespaces are unique if multiple inline embeds are on the page.
@@ -55,9 +58,29 @@ It handles the initialization and API calls to the Cal.com script based on the p
 		if (ui) {
 			callNamespaceMethod(namespace, 'ui', ui);
 		}
+
+		callNamespaceMethod(namespace, 'on', {
+			action: 'bookingSuccessfulV2',
+			callback: () => {
+				callNamespaceMethod(namespace, 'closeModal');
+				booked = true;
+			}
+		});
 	});
 </script>
 
 {#if embedType === 'inline'}
 	<div id={divId} class={className} style="width:100%;height:100%;overflow:scroll"></div>
+{/if}
+{#if booked}
+	<div class="modal modal-open">
+		<div class="modal-box max-w-sm text-center">
+			<div class="bg-primary/10 mx-auto flex h-16 w-16 items-center justify-center rounded-full">
+				<Heart class="text-primary h-7 w-7" />
+			</div>
+			<h3 class="font-title mt-4 text-3xl font-semibold">C’est réservé !</h3>
+			<p class="mt-2 text-sm">Un e-mail avec tous les détails vient de vous être envoyé.</p>
+			<button class="btn btn-primary mt-6" onclick={() => (booked = false)}>Fermer</button>
+		</div>
+	</div>
 {/if}
