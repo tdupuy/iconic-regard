@@ -32,6 +32,14 @@ It handles the initialization and API calls to the Cal.com script based on the p
 	// Generate a unique ID for the inline container based on the namespace
 	// This assumes namespaces are unique if multiple inline embeds are on the page.
 	let divId: string = $derived(`cal-inline-container-${namespace}`);
+	let { bookedEmail, bookedName, bookedPhone, bookedAt, bookedEnd, bookedServiceSlug } = $state({
+		bookedEmail: '',
+		bookedName: '',
+		bookedPhone: '',
+		bookedAt: '',
+		bookedEnd: '',
+		bookedServiceSlug: ''
+	});
 
 	onMount(() => {
 		// Initialize the namespace (idempotent thanks to changes in cal.js)
@@ -68,7 +76,15 @@ It handles the initialization and API calls to the Cal.com script based on the p
 
 				if (!uid) return;
 				const res = await fetch(`/api/bookings/${uid}`);
-				if (res.ok) console.log(await res.json());
+				if (res.ok) {
+					const data = await res.json();
+					bookedEmail = data.email ?? '';
+					bookedName = data.name ?? '';
+					bookedPhone = data.phoneNumber ?? '';
+					bookedAt = data.bookingStartAt ?? '';
+					bookedEnd = data.bookingEndAt ?? '';
+					bookedServiceSlug = data.serviceSlug ?? '';
+				}
 			}
 		});
 	});

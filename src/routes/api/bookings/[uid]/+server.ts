@@ -8,7 +8,10 @@ export const GET: RequestHandler = async ({ params }) => {
 
 	return json({
 		name: attendee.name,
-		email: attendee.email,
-		phoneNumber: attendee.phoneNumber
+		email: attendee.email?.endsWith('sms.cal.com') ? '' : attendee.email,
+		phoneNumber: attendee.phoneNumber,
+		bookingEndAt: booking.end,
+		bookingStartAt: booking.start,
+		serviceSlug: booking.eventType.slug
 	});
 };

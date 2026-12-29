@@ -18,6 +18,7 @@ export interface CalBooking {
 	end: string;
 	status: string;
 	attendees: CalAttendee[];
+	eventType: { id: number; slug: string };
 }
 
 interface CalApiResponse<T> {
