@@ -68,6 +68,10 @@ export async function getBookings(
 	return calRequest<CalBooking[]>(`/bookings?${params.toString()}`);
 }
 
+export async function getBooking(uid: string) {
+	return calRequest<CalBooking>(`/bookings/${encodeURIComponent(uid)}`);
+}
+
 export async function cancelCalBooking(uid: string) {
 	await calRequest(`/bookings/${uid}/cancel`, {
 		method: 'POST',

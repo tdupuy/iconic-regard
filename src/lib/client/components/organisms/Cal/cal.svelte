@@ -61,9 +61,14 @@ It handles the initialization and API calls to the Cal.com script based on the p
 
 		callNamespaceMethod(namespace, 'on', {
 			action: 'bookingSuccessfulV2',
-			callback: () => {
+			callback: async (e: CustomEvent<{ data: { uid?: string } }>) => {
+				const uid: string | undefined = e.detail.data.uid;
 				callNamespaceMethod(namespace, 'closeModal');
 				booked = true;
+
+				if (!uid) return;
+				const res = await fetch(`/api/bookings/${uid}`);
+				if (res.ok) console.log(await res.json());
 			}
 		});
 	});
