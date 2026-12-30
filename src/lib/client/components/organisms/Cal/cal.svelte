@@ -72,7 +72,6 @@ It handles the initialization and API calls to the Cal.com script based on the p
 			callback: async (e: CustomEvent<{ data: { uid?: string } }>) => {
 				const uid: string | undefined = e.detail.data.uid;
 				callNamespaceMethod(namespace, 'closeModal');
-				booked = true;
 
 				if (!uid) return;
 				const res = await fetch(`/api/bookings/${uid}`);
@@ -84,6 +83,7 @@ It handles the initialization and API calls to the Cal.com script based on the p
 					bookedAt = data.bookingStartAt ?? '';
 					bookedEnd = data.bookingEndAt ?? '';
 					bookedServiceSlug = data.serviceSlug ?? '';
+					booked = true;
 				}
 			}
 		});
@@ -94,5 +94,12 @@ It handles the initialization and API calls to the Cal.com script based on the p
 	<div id={divId} class={className} style="width:100%;height:100%;overflow:scroll"></div>
 {/if}
 {#if booked}
-	<BookingSuccessModal />
+	<BookingSuccessModal
+		{bookedEmail}
+		{bookedName}
+		{bookedPhone}
+		{bookedAt}
+		{bookedEnd}
+		{bookedServiceSlug}
+	/>
 {/if}

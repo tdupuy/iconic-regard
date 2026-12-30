@@ -1,5 +1,34 @@
 <script lang="ts">
 	import { CalendarCheck } from '@lucide/svelte';
+	import { onMount } from 'svelte';
+
+	const {
+		bookedEmail,
+		bookedName,
+		bookedPhone,
+		bookedAt,
+		bookedEnd,
+		bookedServiceSlug
+	}: {
+		bookedEmail: string;
+		bookedName: string;
+		bookedPhone: string;
+		bookedAt: string;
+		bookedEnd: string;
+		bookedServiceSlug: string;
+	} = $props();
+
+	let remainingMinutes = $state<number>();
+
+	onMount(async () => {
+		const params = new URLSearchParams({ bookedEnd });
+		const res = await fetch(`/api/remaining-minutes?${params}`);
+		if (res.ok) remainingMinutes = await res.json();
+	});
+	$effect(() => {
+		console.log('schedule', remainingMinutes);
+		console.log('bookedEnd	', bookedEnd);
+	});
 </script>
 
 <div class="modal modal-open" role="dialog" aria-modal="true">

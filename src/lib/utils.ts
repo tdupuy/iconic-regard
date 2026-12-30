@@ -61,3 +61,7 @@ export function toDateParam(date: Date): string {
 	const day = String(date.getDate()).padStart(2, '0');
 	return `${year}-${month}-${day}`;
 }
+
+export function toParisDateTime(value: string | Date): string {
+	return new Date(value).toLocaleString('sv-SE', { timeZone: 'Europe/Paris' }).replace(' ', 'T');
+}
