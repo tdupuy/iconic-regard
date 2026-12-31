@@ -65,3 +65,11 @@ export function toDateParam(date: Date): string {
 export function toParisDateTime(value: string | Date): string {
 	return new Date(value).toLocaleString('sv-SE', { timeZone: 'Europe/Paris' }).replace(' ', 'T');
 }
+
+export function addMinutes(value: string | Date, minutes: number): Date {
+	return new Date(new Date(value).getTime() + minutes * 60_000);
+}
+
+export function formatTime(value: string | Date): string {
+	return new Date(value).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+}

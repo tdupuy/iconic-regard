@@ -93,7 +93,7 @@ It handles the initialization and API calls to the Cal.com script based on the p
 {#if embedType === 'inline'}
 	<div id={divId} class={className} style="width:100%;height:100%;overflow:scroll"></div>
 {/if}
-{#if booked}
+{#if booked || true}
 	<BookingSuccessModal
 		{bookedEmail}
 		{bookedName}
